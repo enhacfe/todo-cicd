@@ -1,0 +1,6 @@
+.git
+.venv
+.cache
+.local
+reports
+tests

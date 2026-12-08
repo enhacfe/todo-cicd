@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Verdana, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+    li { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #ccd; }
+    input { padding: .4rem; width: 70%; }
+    button { padding: .4rem .8rem; }
+  </style>
+</head>
+<body>
+  <h1>To-Do List</h1>
+  <form method="post" action="/add">
+    <input id="title" name="title" placeholder="New task" maxlength="200" required>
+    <button id="add" type="submit">Add task</button>
+  </form>
+  <ul id="tasks">
+    {% for id, title in tasks %}
+    <li><span class="task">{{ title }}</span>
+      <form method="post" action="/delete/{{ id }}"><button class="delete">Delete</button></form></li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
