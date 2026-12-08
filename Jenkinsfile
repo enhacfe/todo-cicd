@@ -3,7 +3,7 @@ pipeline {
     triggers { githubPush() }
     options { disableConcurrentBuilds() }
     environment {
-        RECIPIENT = 'aaminahehe0fficial@gmail.com'
+        RECIPIENT = 'hiaaminah@gmail.com'
     }
     stages {
         stage('Code Linting') {
